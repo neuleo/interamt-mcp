@@ -1,0 +1,19 @@
+services:
+  interamt-mcp:
+    build: .
+    image: interamt-mcp:latest
+    container_name: interamt-mcp
+    restart: unless-stopped
+    ports:
+      - "8089:8089"
+    command: ["python", "-m", "src.server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8089"]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - INTERAMT_CACHE_DIR=/data/cache
+      # Auf erreichbare Host-IP oder Docker-Service-Namen setzen, damit /pdf/<job_id>.pdf direkt erreichbar ist:
+      - INTERAMT_PUBLIC_BASE_URL=http://localhost:8089
+    volumes:
+      - interamt-data:/data
+
+volumes:
+  interamt-data:
