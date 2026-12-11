@@ -498,12 +498,19 @@ def parse_job_detail(
         elif href.lower().startswith("tel:") and not phone:
             phone = " ".join(a.get_text(" ", strip=True).split()) or href.split(":", 1)[1].strip()
 
-    # Description section: look for heading 'Stellenbeschreibung' and take its parent section/container
+    # Description section: prefer Interamt's .ia-e-richtext container, or walk up from 'Stellenbeschreibung' heading
     desc_heading: Optional[str] = None
     desc_text = ""
-    h_desc = soup.find(["h2", "h3"], string=re.compile(r"^\s*Stellenbeschreibung\s*$", re.I))
-    if h_desc and h_desc.parent:
-        block = h_desc.parent
+    block = soup.find("div", class_=re.compile(r"\bia-e-richtext\b"))
+    if block is None:
+        h_desc = soup.find(["h2", "h3"], string=re.compile(r"^\s*Stellenbeschreibung\s*$", re.I))
+        if h_desc:
+            # On Interamt, <h2> is wrapped in .ia-e-section-title__head -> .ia-e-section-title -> outer container
+            cand = h_desc.parent
+            while cand is not None and len(" ".join(cand.get_text(" ", strip=True).split())) < 40 and cand.parent is not None:
+                cand = cand.parent
+            block = cand
+    if block is not None:
         h3 = block.find("h3")
         if h3:
             desc_heading = " ".join(h3.get_text(" ", strip=True).split())

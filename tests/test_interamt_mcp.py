@@ -174,12 +174,14 @@ def test_detail_and_plz_autocomplete():
       <dt>Besoldung / Entgelt</dt><dd>TVöD-VKA E 11</dd>
       <dt>Bewerbungsfrist</dt><dd>03.01.2027</dd>
     </dl>
-    <section>
-      <h2>Stellenbeschreibung</h2>
-      <h3>Wir suchen dich</h3>
-      <p>Spannende Aufgaben.</p>
-      <ul><li>Projektsteuerung</li></ul>
-    </section>
+    <div class="ia-h-space--top-l">
+      <div class="ia-e-section-title"><div class="ia-e-section-title__head"><h2>Stellenbeschreibung</h2></div></div>
+      <div class="ia-e-richtext ia-h-space--top-l">
+        <h3>Wir suchen dich</h3>
+        <p>Spannende Aufgaben.</p>
+        <ul><li>Projektsteuerung</li></ul>
+      </div>
+    </div>
     <a id="btn_pdf" href="#">PDF anzeigen</a>
     <button id="btn_apply">Bewerben über Behördenseite</button>
     <a href="mailTo:jobs@gummersbach.de">jobs@gummersbach.de</a>
